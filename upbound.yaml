@@ -4,9 +4,13 @@ metadata:
   name: configuration-aws-securitygroup
 spec:
   dependsOn:
-  - configuration: xpkg.upbound.io/upbound/configuration-aws-network
-    version: v0.24.0
-  - function: xpkg.upbound.io/crossplane-contrib/function-auto-ready
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Configuration
+    package: xpkg.upbound.io/upbound/configuration-aws-network
+    version: v1.0.0
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Function
+    package: xpkg.upbound.io/crossplane-contrib/function-auto-ready
     version: '>=v0.0.0'
   description: This configuration provides a foundation to build and operate AWS SecurityGroup.
   license: Apache-2.0
