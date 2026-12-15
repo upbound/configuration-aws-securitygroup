@@ -10,6 +10,17 @@ _items = [
             crossplane.autoUpgrade.channel: "Rapid"
             defaultConditions: ["Ready"]
             manifests: [
+                platformawsv1alpha1.XNetwork{
+                    metadata: {
+                        name: "configuration-aws-securitygroup"
+                    }
+                    spec: {
+                        parameters: {
+                            region: "us-west-2",
+                            id: "configuration-aws-securitygroup",
+                        }
+                    }
+                }
                 platformawsv1alpha1.XSecurityGroup{
                     metadata: {
                         name: "eks-nodegroup"
@@ -173,18 +184,6 @@ _items = [
                 }
             ]
             extraResources = [
-                platformawsv1alpha1.XNetwork{
-                    metadata: {
-                        name: "configuration-aws-securitygroup"
-                    }
-                    spec: {
-                        parameters: {
-                            region: "us-west-2",
-                            id: "configuration-aws-securitygroup",
-                        }
-                    }
-                }
-
                 awsv1beta1.ProviderConfig{
                     metadata.name = "default"
                     spec = {
